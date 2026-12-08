@@ -433,7 +433,7 @@ tr.sel td{background:var(--deep-tint)}
 </nav>
 
 <main class="wrap">
-  <div class="callout internal" style="margin:0 0 18px"><span class="ic" data-i="info" aria-hidden="true"></span><p><b>Internal tool.</b> It includes Sway formulation inputs, so share the customer summary, not the tool. Rates as of <strong data-updated>November 12, 2026</strong>; California rates are preliminary until CalRecycle approves CAA’s plan. Estimates only, not legal advice.</p></div>
+  <div class="callout internal" style="margin:0 0 18px"><span class="ic" data-i="info" aria-hidden="true"></span><p><b>Internal tool.</b> It includes Sway formulation inputs, so share the customer summary, not the tool. Rates as of <strong data-updated>December 8, 2026</strong>; California rates are preliminary until CalRecycle approves CAA’s plan. Estimates only, not legal advice.</p></div>
   <div class="calcgrid">
   <aside class="form" aria-label="Inputs">
     <div class="savebar">
@@ -477,7 +477,7 @@ tr.sel td{background:var(--deep-tint)}
       <p class="hint" id="fmtNote"></p>
     </details>
 
-    <details class="grp" open><summary>Conventional film</summary>
+    <details class="grp" open><summary>Conventional bag or film</summary>
       <label class="f"><span>Material</span>
         <select data-k="base">
           <option value="ldpe">LDPE film or bag</option>
@@ -486,8 +486,13 @@ tr.sel td{background:var(--deep-tint)}
           <option value="pp">PP film</option>
           <option value="lam">Multi-material laminate pouch</option>
           <option value="pla">Other certified compostable film (PLA/PBAT)</option>
+          <option value="kraft">Kraft paper bag</option>
+          <option value="glassine">Glassine bag (such as Seaman Paper’s Vela)</option>
         </select></label>
-      <div class="row2">
+      <label class="f" id="bGsmF" style="display:none"><span>Paper basis weight (g/m²)</span><input type="number" data-k="bGsm" step="1" min="10"></label>
+      <div class="chk" id="bPlastF" style="display:none"><label><input type="checkbox" data-k="bPlastComp"> Has a plastic component (synthetic adhesive closure, tape or window)</label></div>
+      <p class="hint" id="bPaperNote" style="display:none"></p>
+      <div class="row2" id="bFilmF">
         <label class="f"><span>Thickness (mil)</span><input type="number" data-k="bT" step="0.1" min="0.1"></label>
         <label class="f"><span>Density (g/cm³)</span><input type="number" data-k="bD" step="0.01" min="0.5"></label>
       </div>
@@ -676,7 +681,7 @@ tr.sel td{background:var(--deep-tint)}
 </main>
 
 <footer>
-  <div class="wrap"><p>EPR Cost Calculator, internal edition maintained by Sway Innovation Co. Built on CAA’s preliminary 2027 California rates, final 2027 Colorado and Oregon schedules and Washington’s 2027 early fees. Rates as of <span data-updated>November 12, 2026</span>.</p></div>
+  <div class="wrap"><p>EPR Cost Calculator, internal edition maintained by Sway Innovation Co. Built on CAA’s preliminary 2027 California rates, final 2027 Colorado and Oregon schedules and Washington’s 2027 early fees. Rates as of <span data-updated>December 8, 2026</span>.</p></div>
 </footer>
 
 <script>
@@ -728,21 +733,23 @@ const BASES={
   hdpe:{n:"HDPE film",ca:"P10P",co:"pe",or:"pe",wa:"flex",d:0.95},
   pp:{n:"PP film",ca:"P22P",co:"pp",or:"pp",wa:"flex",d:0.90},
   lam:{n:"multi-material laminate",ca:"P46P",co:"flex",or:"lam",wa:"flex",d:1.0},
-  pla:{n:"certified compostable film (PLA/PBAT)",ca:"P45P",co:"cert",or:"pla",wa:"comp",d:1.25}
+  pla:{n:"certified compostable film (PLA/PBAT)",ca:"P45P",co:"cert",or:"pla",wa:"comp",d:1.25},
+  kraft:{n:"kraft paper bag",ca:"PF1N",caP:"PF1P",co:"kraft",or:"kraft",wa:"paper",paper:true,gsm:70},
+  glassine:{n:"glassine bag",ca:"PF12N",caP:"PF12P",co:"oth",or:"oth",wa:"paper",paper:true,gsm:45}
 };
-const CATN={P16P:"LDPE other flexible and film",P15P:"LDPE clear non-bag film",P10P:"HDPE flexible and film",P22P:"PP other flexible and film",P46P:"Multi-material laminate pouches",P45P:"Compostable plastic film",P36P:"Other/mixed plastic film",WO4P:"Organic with plastic component",WO4N:"Organic, no plastic"};
-const COCN={pe:"HDPE/LDPE flexible",cert:"Flexible plastic certified to ASTM D6400-23",flex:"Plastic laminates and other flexible",org:"Wood and other organic materials",pp:"PP flexible"};
-const WACN={flex:"Flexible plastic (early fee)",comp:"Compostable materials (early fee)",org:"Not set"};
+const CATN={P16P:"LDPE other flexible and film",P15P:"LDPE clear non-bag film",P10P:"HDPE flexible and film",P22P:"PP other flexible and film",P46P:"Multi-material laminate pouches",P45P:"Compostable plastic film",PF1N:"Kraft paper, all forms, no plastic component",PF12N:"Other/mixed paper (incl. glassine), no plastic component",PF1P:"Kraft paper, all forms, with plastic component",PF12P:"Other/mixed paper (incl. glassine), with plastic component",P36P:"Other/mixed plastic film",WO4P:"Organic with plastic component",WO4N:"Organic, no plastic"};
+const COCN={pe:"HDPE/LDPE flexible",cert:"Flexible plastic certified to ASTM D6400-23",flex:"Plastic laminates and other flexible",org:"Wood and other organic materials",pp:"PP flexible",kraft:"Kraft paper",oth:"Other paper packaging"};
+const WACN={flex:"Flexible plastic (early fee)",comp:"Compostable materials (early fee)",paper:"Paper/fiber (early fee)",org:"Not set"};
 const ORCN={pe:"HDPE/LDPE flexible",pla:"PLA, PHA, PHB flexible and film",lam:"Plastic laminates and other flexible",pp:"PP flexible",org:"Other organic materials"};
 const R0={
-  ca:{reuse:0.03,ppmfW:0.26,ppmfC:0.001,cats:{P16P:0.24,P15P:0.25,P10P:0.26,P22P:0.27,P46P:0.25,P45P:0.24,P36P:0.24,WO4P:0.18,WO4N:0.03}},
+  ca:{reuse:0.03,ppmfW:0.26,ppmfC:0.001,cats:{P16P:0.24,P15P:0.25,P10P:0.26,P22P:0.27,P46P:0.25,P45P:0.24,P36P:0.24,WO4P:0.18,WO4N:0.03,PF1N:0.02,PF1P:0.02,PF12N:0.03,PF12P:0.03}},
   sr:{malus:{2027:100,2028:150,2029:200},t1:{2027:500,2028:750,2029:1000},t2:{2027:1500,2028:2000,2029:2500}},
-  co:{pe:0.62,cert:0.27,flex:0.78,org:0.88,pp:0.69},
-  or:{pe:0.12,pla:0.56,lam:0.56,pp:0.56,org:null},
-  wa:{flex:0.025,comp:0.017,org:null}
+  co:{pe:0.62,cert:0.27,flex:0.78,org:0.88,pp:0.69,kraft:0.09,oth:0.15},
+  or:{pe:0.12,pla:0.56,lam:0.56,pp:0.56,org:0.48,kraft:0.02,oth:0.05},
+  wa:{flex:0.025,comp:0.017,org:null,paper:0.005}
 };
 const S0={format:"polybag",W:12,L:15,sides:2,extra:8,units:1000000,comps:1,covered:true,food:false,store:false,checkout:false,
-  base:"ldpe",bT:1.5,bD:0.92,bPCR:0,bPrice:0.04,bG:"",
+  base:"ldpe",bT:1.5,bD:0.92,bGsm:"",bPlastComp:true,bPCR:0,bPrice:0.04,bG:"",
   gen:"blend",sT:2.0,sD:1.30,pPoly:50,pSea:42,pPlast:8,sPrice:0.10,sG:"",
   mCA:50,mCO:10,mOR:10,mWA:0,small:false,small5:false,
   year:"2027",basis:"whole",seaPlastic:"no",srBasis:"share",tier:"t1",when:"before",path:"survives",marked:true,cat:"auto",ton:"short",
@@ -773,7 +780,10 @@ function comp(st){
 }
 function plasticShare(st){const c=comp(st);return c.poly+(st.seaPlastic==="yes"?c.sea:0);}
 function area(st){return num(st.W)*num(st.L)*num(st.sides)*(1+num(st.extra)/100)*6.4516;}
-function gBase(st){return num(st.bG)>0?num(st.bG):area(st)*num(st.bT)*0.00254*num(st.bD);}
+function isPaper(st){return !!(BASES[st.base]||{}).paper;}
+function bGsm(st){return num(st.bGsm)>0?num(st.bGsm):(BASES[st.base].gsm||0);}
+function gBase(st){if(num(st.bG)>0)return num(st.bG);if(isPaper(st))return area(st)*bGsm(st)/10000;return area(st)*num(st.bT)*0.00254*num(st.bD);}
+function baseSpec(st){return isPaper(st)?bGsm(st)+" g/m²":st.bT+" mil";}
 function gSway(st,t){const tt=t==null?num(st.sT):t;if(num(st.sG)>0)return num(st.sG)*(tt/(num(st.sT)||1));return area(st)*tt*0.00254*num(st.sD);}
 function autoCat(st,ps){if(ps<=1e-9)return "WO4N";if(ps>=1-ps)return st.marked?"P45P":"P36P";return "WO4P";}
 function desig(cat,st){
@@ -795,13 +805,15 @@ function compute(st,tOverride){
   const caExempt=!st.covered?"Outside SB 54":(st.small?"Small-producer exemption":null);
   const flags=[];
   // California baseline
-  let caB={base:0,surch:0,comp:0,malus:0,bonus:0,total:0,srLb:lbB*(1-num(st.bPCR)/100),cat:base.ca};
+  const paper=!!base.paper;
+  const pComp=paper&&!!st.bPlastComp;
+  let caB={base:0,surch:0,comp:0,malus:0,bonus:0,total:0,srLb:paper?0:lbB*(1-num(st.bPCR)/100),cat:pComp?base.caP:base.ca};
   // California Sway
   let caS={base:0,surch:0,comp:0,malus:0,bonus:0,total:0,srLb:ps<=0?0:(st.srBasis==="share"?lbS*ps:lbS),cat:cat,plasticFeeLb:0};
   if(!caExempt){
-    caB.base=R.ca.cats[base.ca]*lbB;
-    caB.surch=(R.ca.reuse+R.ca.ppmfW)*lbB;
-    caB.comp=R.ca.ppmfC*num(st.comps);
+    caB.base=R.ca.cats[caB.cat]*lbB;
+    caB.surch=paper?0:(R.ca.reuse+R.ca.ppmfW)*lbB;
+    caB.comp=(paper&&!pComp)?0:R.ca.ppmfC*num(st.comps);
     caB.malus=R.sr.malus[yr]/tl*caB.srLb;
     caB.total=caB.base+caB.surch+caB.comp+caB.malus;
     const pfl=(cat==="WO4N"||ps<=0)?0:(st.basis==="whole"?lbS:lbS*ps);
@@ -816,6 +828,10 @@ function compute(st,tOverride){
     caS.bonus=(red>0&&elig)?rate/tl*red:0;
     caS.total=caS.base+caS.surch+caS.comp+caS.malus-caS.bonus;
   }
+  if(paper&&num(st.bGsm)<=0&&num(st.bG)<=0)flags.push("Paper basis weight is a placeholder ("+base.gsm+" g/m²). Enter the bag’s spec-sheet basis weight or measured weight.");
+  if(st.base==="glassine")flags.push("Glassine: CalRecycle’s category guidance lists glassine under other/mixed paper (25_PF12N/P). Oregon and Colorado are modeled as “Other Paper Packaging” (paper without barrier or wet-strength coatings, per CAA’s Oregon definitions); glassine isn’t named there, so confirm with CAA. Washington has one paper/fiber rate.");
+  if(pComp)flags.push("California treats a synthetic adhesive, tape or window as a plastic component (PRC 42041(t)–(u)), so the bag reports as "+base.caP+" and pays the $"+R.ca.ppmfC.toFixed(3)+" per-component fee. Weight-based plastic fees on the adhesive itself are left out as negligible. Untick if the closure is confirmed non-synthetic.");
+  else if(paper)flags.push("Modeled with no plastic component. A synthetic adhesive, tape or window would make it a “with plastic component” category in California, adding the per-component fee.");
   if(cat==="WO4N"&&ps>0)flags.push("WO4N selected but the film contains plastic; fees assume no plastic.");
   const sm5=!!st.small5;
   const stateCalc=(rateB,rateS,keyB,keyS)=>{const miss=rateB==null||rateS==null;const off=miss||sm5;return {b:off?0:rateB*lbB,s:off?0:rateS*lbS,keyB,keyS,miss,exempt:sm5&&!miss};};
@@ -893,7 +909,7 @@ function checks(st,r){
   if(r.ps>0)co.push((st.d6400==="yes"&&st.ed23)?P("Qualifies for the certified compostable film rate","$"+R.co.cert.toFixed(2)+"/lb versus $"+R.co.pe.toFixed(2)+"/lb for PE film. The certificate must cite ASTM D6400-23 (or D6868-21, D8410-22)."):W("Assumed to pay the plastic laminates and other flexible rate","$"+R.co.flex.toFixed(2)+"/lb. The lower certified rate ($"+R.co.cert.toFixed(2)+"/lb) requires a certificate citing ASTM D6400-23; ask CAA Colorado whether later editions qualify."));
   else co.push(I("All-seaweed film pays the wood and other organic rate","$"+R.co.org.toFixed(2)+"/lb on the 2027 schedule."));
   out.push({j:"Colorado EPR",items:co});
-  out.push({j:"Oregon EPR",items:[r.ps>0?W("Category fit not confirmed","Modeled at the PLA/PHA/PHB film rate ($"+R.or.pla.toFixed(2)+"/lb in 2027, the same as PP film and laminates). Confirm with CAA Oregon how a blended film reports."):W("Organic-material rate not verified","All-seaweed film is left out of the Oregon comparison until a rate is confirmed.")]});
+  out.push({j:"Oregon EPR",items:[r.ps>0?W("Category fit not confirmed","Modeled at the PLA/PHA/PHB film rate ($"+R.or.pla.toFixed(2)+"/lb in 2027, the same as PP film and laminates). Confirm with CAA Oregon how a blended film reports."):W("Category fit signaled, not confirmed","All-seaweed film is modeled as “Wood and Other Organic Materials” ($"+R.or.org.toFixed(2)+"/lb in 2027). CAA’s Oregon category definitions (Jan 2025) put packaging “made of algae or fungi” there; confirm with CAA Oregon that a seaweed film fits.")]});
   out.push({j:"Washington EPR",items:[I("Early fees, no invoice date yet","CAA’s 2027 early fees price compostable materials at "+fn(R.wa.comp*100,1)+"¢/lb (confirmed) against about "+fn(R.wa.flex*100,1)+"¢/lb for flexible plastic (not yet confirmed). Program plan due October 1, 2028.")]});
   return out;
 }
@@ -909,7 +925,7 @@ function bindInputs(){
       else if(el.type==="number"){S[k]=el.value===""?"":num(el.value);}
       else S[k]=el.value;
       if(k==="format")applyFormat();
-      if(k==="base"){S.bD=BASES[S.base].d;$('[data-k="bD"]').value=S.bD;}
+      if(k==="base"&&BASES[S.base].d){S.bD=BASES[S.base].d;$('[data-k="bD"]').value=S.bD;}
       update();
     });
   });
@@ -932,6 +948,9 @@ function update(){
   const r=compute(S);
   try{localStorage.setItem("swayEprLast",JSON.stringify({S}));}catch(e){}
   $("#fmtNote").textContent=(FORMATS[S.format]||{}).note||"";
+  const pap=isPaper(S);
+  $("#bFilmF").style.display=pap?"none":"";$("#bGsmF").style.display=pap?"":"none";$("#bPaperNote").style.display=pap?"":"none";$("#bPlastF").style.display=pap?"":"none";
+  if(pap){$('[data-k="bGsm"]').placeholder=BASES[S.base].gsm+" (placeholder)";$("#bPaperNote").textContent="Enter the basis weight from the bag’s spec sheet, or a measured weight below. Paper has no plastic fees in California and no virgin-plastic charge. Update the price per unit too; it defaults to the LDPE price.";}
   const c=comp(S);
   $('[data-k="pPoly"]').disabled=S.gen==="all";
   $('[data-k="pSea"]').disabled=S.gen==="all";
@@ -942,11 +961,11 @@ function update(){
 function renderResults(r){
   const k=1000, dE=(r.wS-r.wB)*k, ratio=r.wB>0?r.wS/r.wB:0;
   const fname=(FORMATS[S.format]||{}).n||"package";
-  $("#resSub").textContent=fname+", "+S.W+" × "+S.L+" in. Sway "+S.sT+" mil vs "+BASES[S.base].n+" at "+S.bT+" mil.";
+  $("#resSub").textContent=fname+", "+S.W+" × "+S.L+" in. Sway "+S.sT+" mil vs "+BASES[S.base].n+" at "+baseSpec(S)+".";
   let v;
   if(Math.abs(dE)<0.005)v="EPR fees come out about even with "+BASES[S.base].n+" across your state mix.";
-  else if(dE>0)v="Sway film adds about <b>"+fm(dE)+" per 1,000 units</b> in EPR fees across your state mix"+(ratio>0?" ("+fn(ratio,2)+"× the conventional film).":".");
-  else v="Sway film saves about <b>"+fm(-dE)+" per 1,000 units</b> in EPR fees across your state mix"+(r.wS>=0&&ratio>0?" ("+fn(ratio,2)+"× the conventional film).":", including the brand’s source-reduction bonus.");
+  else if(dE>0)v="Sway film adds about <b>"+fm(dE)+" per 1,000 units</b> in EPR fees across your state mix"+(ratio>0?" ("+fn(ratio,2)+"× the "+BASES[S.base].n+").":".");
+  else v="Sway film saves about <b>"+fm(-dE)+" per 1,000 units</b> in EPR fees across your state mix"+(r.wS>=0&&ratio>0?" ("+fn(ratio,2)+"× the "+BASES[S.base].n+").":", including the brand’s source-reduction bonus.");
   const be=breakEven(S);
   if(be.type==="t")v+=" Fees break even at about "+fn(be.t,2)+" mil"+(be.t<1.5?", below the thinnest gauge Sway makes today (1.5 mil).":".");
   else if(be.type==="all")v+=" Sway stays cheaper on fees at any thickness up to 6 mil.";
@@ -967,7 +986,7 @@ function renderResults(r){
   const bar=(segs,who)=>segs.map(([key,v])=>v>0?'<i title="'+key+'" style="width:'+(v/max*100)+'%;background:'+shade(who,key)+'"></i>':"").join("");
   const totB=view==="landed"?r.landedB:r.wB, totS=view==="landed"?r.landedS:r.wS;
   $("#ledger").innerHTML=
-    '<div class="lrow"><div class="lname">'+cap(BASES[S.base].n)+'<small>'+S.bT+' mil · '+fn(r.gB,1)+' g per unit</small></div><div class="bar" role="img" aria-label="Conventional film cost bar">'+bar(segB,"b")+'</div><div class="ltot">'+fm(totB*1000)+'</div></div>'+
+    '<div class="lrow"><div class="lname">'+cap(BASES[S.base].n)+'<small>'+baseSpec(S)+' · '+fn(r.gB,1)+' g per unit</small></div><div class="bar" role="img" aria-label="Conventional bag or film cost bar">'+bar(segB,"b")+'</div><div class="ltot">'+fm(totB*1000)+'</div></div>'+
     '<div class="lrow"><div class="lname">Sway '+(S.gen==="all"?"all-seaweed":"film")+'<small>'+S.sT+' mil · '+fn(r.gS,1)+' g per unit</small></div><div><div class="bar" role="img" aria-label="Sway film cost bar">'+bar(segS,"s")+'</div>'+(bonus>0?'<div class="credit" style="width:'+(bonus/max*100)+'%" title="Source-reduction bonus"></div>':"")+'</div><div class="ltot">'+fm(totS*1000)+'</div></div>';
   $("#legend").innerHTML=(view==="landed"?'<span><i style="background:var(--line2)"></i>Unit price</span>':"")+
     '<span><i style="background:var(--sway)"></i><i style="background:var(--conv)"></i>Base fees (all states)</span>'+
@@ -1026,13 +1045,13 @@ function renderChart(){
   const Wd=680,Ht=300,ml=56,mr=16,mt=16,mb=40;
   const X=t=>ml+(t-tMin)/(tMax-tMin)*(Wd-ml-mr);
   const Y=v=>mt+(1-(v-yMin)/(yMax-yMin))*(Ht-mt-mb);
-  let s='<svg viewBox="0 0 '+Wd+' '+Ht+'" role="img" aria-label="Sway EPR fees per 1,000 units across film thickness compared with the conventional film"><title>Sway fees vs thickness</title>';
+  let s='<svg viewBox="0 0 '+Wd+' '+Ht+'" role="img" aria-label="Sway EPR fees per 1,000 units across film thickness compared with the conventional option"><title>Sway fees vs thickness</title>';
   const ticks=5;for(let i=0;i<=ticks;i++){const v=yMin+(yMax-yMin)*i/ticks;s+='<line x1="'+ml+'" x2="'+(Wd-mr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="var(--line)"/><text x="'+(ml-6)+'" y="'+(Y(v)+4)+'" font-size="11" text-anchor="end" fill="var(--ink2)">'+fm(v,0)+'</text>';}
   for(let t=Math.ceil(tMin*2)/2;t<=tMax+1e-9;t+=0.5){s+='<text x="'+X(t)+'" y="'+(Ht-mb+16)+'" font-size="11" text-anchor="middle" fill="var(--ink2)">'+fn(t,1)+'</text>';}
   s+='<text x="'+((ml+Wd-mr)/2)+'" y="'+(Ht-6)+'" font-size="12" text-anchor="middle" fill="var(--ink2)">Sway film thickness (mil)</text>';
   if(yMin<0&&yMax>0)s+='<line x1="'+ml+'" x2="'+(Wd-mr)+'" y1="'+Y(0)+'" y2="'+Y(0)+'" stroke="var(--ink2)" stroke-width="1"/>';
   s+='<line x1="'+ml+'" x2="'+(Wd-mr)+'" y1="'+Y(base)+'" y2="'+Y(base)+'" stroke="var(--conv)" stroke-width="2" stroke-dasharray="6 4"/>';
-  s+='<text x="'+(Wd-mr-4)+'" y="'+(Y(base)-6)+'" font-size="12" text-anchor="end" fill="var(--conv)">'+cap(BASES[S.base].n)+' at '+S.bT+' mil: '+fm(base)+'</text>';
+  s+='<text x="'+(Wd-mr-4)+'" y="'+(Y(base)-6)+'" font-size="12" text-anchor="end" fill="var(--conv)">'+cap(BASES[S.base].n)+' at '+baseSpec(S)+': '+fm(base)+'</text>';
   s+='<polyline fill="none" stroke="var(--sway)" stroke-width="2.5" points="'+pts.map(p=>X(p[0])+","+Y(p[1])).join(" ")+'"/>';
   const cur=compute(S).wS*1000;s+='<circle cx="'+X(num(S.sT))+'" cy="'+Y(cur)+'" r="5" fill="var(--sway)"/><text x="'+(X(num(S.sT))+8)+'" y="'+(Y(cur)+16)+'" font-size="12" fill="var(--sway)">Now: '+fm(cur)+'</text>';
   const be=breakEven(S);
@@ -1040,7 +1059,7 @@ function renderChart(){
   s+='</svg>';
   $("#chart").innerHTML=s;
   const per01=(compute(S,num(S.sT)).wS-compute(S,Math.max(0.1,num(S.sT)-0.1)).wS)*1000;
-  $("#sensSub").textContent="Weighted EPR fees per 1,000 units as Sway film thickness changes; everything else stays fixed. Each 0.1 mil changes Sway’s fees by about "+fm(Math.abs(per01))+" per 1,000 units."+(be.type==="t"?" Fees match the conventional film at about "+fn(be.t,2)+" mil.":be.type==="none"?" Sway doesn’t reach fee parity at any practical thickness under these settings.":"");
+  $("#sensSub").textContent="Weighted EPR fees per 1,000 units as Sway film thickness changes; everything else stays fixed. Each 0.1 mil changes Sway’s fees by about "+fm(Math.abs(per01))+" per 1,000 units."+(be.type==="t"?" Fees match the "+BASES[S.base].n+" at about "+fn(be.t,2)+" mil.":be.type==="none"?" Sway doesn’t reach fee parity at any practical thickness under these settings.":"");
 }
 const SCN=[
   {n:"Current blend, plastic share charged",m:{gen:"blend",basis:"share",seaPlastic:"no",marked:true,cat:"auto",when:"before",path:"survives"}},
@@ -1070,7 +1089,7 @@ function renderTalk(r){
   const lines=[];
   lines.push("EPR fee comparison: Sway film vs "+conv+" ("+fname+", "+S.W+" × "+S.L+" in)");
   lines.push("");
-  lines.push("Weight: Sway’s "+S.sT+" mil film weighs about "+fn(r.gS,1)+" g per unit, versus "+fn(r.gB,1)+" g for "+S.bT+" mil "+conv+" ("+fn(r.gS/(r.gB||1),2)+"×). Most EPR fees are charged by weight, so this ratio drives the comparison.");
+  lines.push("Weight: Sway’s "+S.sT+" mil film weighs about "+fn(r.gS,1)+" g per unit, versus "+fn(r.gB,1)+" g for "+baseSpec(S)+" "+conv+" ("+fn(r.gS/(r.gB||1),2)+"×). Most EPR fees are charged by weight, so this ratio drives the comparison.");
   if(m.ca>0){
     if(r.caExempt)lines.push("California: "+(S.covered?"your California sales fall under SB 54’s small-producer exemption, so no fees apply (the 2032 recyclable-or-compostable requirement still does).":"these are store-provided bags or liners sold as products, which sit outside SB 54, so no California EPR fees apply. California labeling law still does."));
     else lines.push("California (CAA’s preliminary 2027 rates): about "+fm(r.caS.total*k)+" per 1,000 units for Sway versus "+fm(r.caB.total*k)+" for "+conv+". Sway film reports in "+r.cat+" ("+CATN[r.cat].toLowerCase()+"), which CAA currently designates “"+r.dS.toLowerCase()+".” "+(S.basis==="whole"?"This assumes California’s plastic surcharges apply to the whole film, the literal reading of CAA’s plan.":"This assumes California’s plastic surcharges apply only to the film’s plastic share, which CAA hasn’t confirmed.")+(r.caS.bonus>0?" It includes an estimated source-reduction bonus of "+fm(r.caS.bonus*k)+" per 1,000 units, credited on your invoice two years after the reduction.":""));
@@ -1121,16 +1140,22 @@ function renderRates(){
   h+=row("Plastic laminates and other flexible","co.flex",R.co.flex,fin,coSrc);
   h+=row("Wood and other organic materials","co.org",R.co.org,fin,coSrc);
   h+=row("PP flexible","co.pp",R.co.pp,fin,coSrc);
+  h+=row("Kraft paper","co.kraft",R.co.kraft,fin,coSrc);
+  h+=row("Other paper packaging (used for glassine)","co.oth",R.co.oth,fin,coSrc+" Glassine isn’t named; category fit not confirmed.");
   const orSrc="CAA 2027 Oregon fee schedule (Oct 1, 2026), after reserve credits.";
   h+='<tr><th colspan="4">Oregon, $/lb</th></tr>';
   h+=row("HDPE/LDPE flexible","or.pe",R.or.pe,fin,orSrc);
   h+=row("PLA, PHA, PHB flexible and film","or.pla",R.or.pla,fin,orSrc+" Fit for a PBAT/seaweed blend not confirmed.");
   h+=row("Plastic laminates and other flexible","or.lam",R.or.lam,fin,orSrc);
   h+=row("PP flexible","or.pp",R.or.pp,fin,orSrc);
-  h+=row("Organic materials (all-seaweed film)","or.org",R.or.org,unv,"Category and rate not verified. Left out of the comparison until set.");
+  h+=row("Kraft paper","or.kraft",R.or.kraft,fin,orSrc);
+  h+=row("Other paper packaging (used for glassine)","or.oth",R.or.oth,fin,orSrc+" Glassine isn’t named; category fit not confirmed.");
+  h+=row("Wood and Other Organic Materials (used for all-seaweed film)","or.org",R.or.org,sig,orSrc+" Rate confirmed; category fit signaled: CAA’s Oregon Reporting Category Definitions (Jan 2025) include packaging “made of algae or fungi”.");
   h+='<tr><th colspan="4">Washington 2027 early fees, $/lb (no invoice date yet)</th></tr>';
-  h+=row("Compostable materials","wa.comp",R.wa.comp,fin,"CAA 2027 Washington Early Fees Schedule (Oct 1, 2026), via EPR Group Consulting.");
-  h+=row("Flexible plastic","wa.flex",R.wa.flex,sig,"Sway’s November 2026 read of the same schedule; not re-verified. Published range across eight categories: 0.2¢–3.0¢/lb.");
+  const waSrc="CAA 2027 Washington Early Fees Schedule (Oct 1, 2026).";
+  h+=row("Compostable materials","wa.comp",R.wa.comp,fin,waSrc);
+  h+=row("Flexible plastic","wa.flex",R.wa.flex,fin,waSrc);
+  h+=row("Paper/fiber","wa.paper",R.wa.paper,fin,waSrc+" One rate for all paper and fiber packaging.");
   h+='</tbody>';
   $("#rateTbl").innerHTML=h;
   document.querySelectorAll("[data-r]").forEach(el=>el.addEventListener("input",()=>{
