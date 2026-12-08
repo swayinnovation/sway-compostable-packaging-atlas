@@ -569,10 +569,10 @@ tr.sel td{background:var(--deep-tint)}
         <select data-k="tier"><option value="none">None</option><option value="t1">Tier 1: cut vs the brand’s 2026 supply</option><option value="t2">Tier 2: cut below the brand’s 2023 baseline</option></select></label>
       <div class="f"><span>Rules in effect</span>
         <div class="seg" role="radiogroup" aria-label="Timing">
-          <label><input type="radio" name="when" value="before"><span>Now to June 30, 2027</span></label>
-          <label><input type="radio" name="when" value="after"><span>After June 30, 2027</span></label>
+          <label><input type="radio" name="when" value="before"><span>Now to June 30, 2028</span></label>
+          <label><input type="radio" name="when" value="after"><span>After June 30, 2028</span></label>
         </div></div>
-      <div class="f"><span>If after June 30, 2027, the organic-input pathway</span>
+      <div class="f"><span>If after June 30, 2028, the organic-input pathway</span>
         <div class="seg" role="radiogroup" aria-label="Pathway outcome">
           <label><input type="radio" name="path" value="survives"><span>Survives (renewed or fixed)</span></label>
           <label><input type="radio" name="path" value="dies"><span>Lapses</span></label>
@@ -673,7 +673,7 @@ tr.sel td{background:var(--deep-tint)}
       <div class="card flat">
         <div class="ch"><span class="ic" data-i="info" aria-hidden="true"></span><h3>How this fits with the Atlases</h3></div>
         <p><b>EPR Atlas</b> answers whether a brand is in scope and what the general rates are. <b>The Compostable Atlas</b> answers whether a pack can be labeled compostable and how each state treats compostables. <b>This calculator</b> answers one question: what switching a SKU to Sway film changes per unit, state by state.</p>
-        <p>Open questions that change results: whether California’s surcharges apply to the whole film or its plastic share; whether seaweed polysaccharides count as plastic; how the organic-input pathway resolves after June 30, 2027; and which Oregon category fits a blended film. Not legal advice. Confirm with counsel and the relevant agency or PRO before relying on any figure externally.</p>
+        <p>Open questions that change results: whether California’s surcharges apply to the whole film or its plastic share; whether seaweed polysaccharides count as plastic; how the organic-input pathway resolves after June 30, 2028; and which Oregon category fits a blended film. Not legal advice. Confirm with counsel and the relevant agency or PRO before relying on any figure externally.</p>
       </div>
     </section>
   </div>
@@ -875,10 +875,10 @@ function caLabel(st){
   items.push(st.d6400==="yes"?P("Organic fluorine at or below 100 ppm","Covered by certification testing; keep results in the 90-day documentation file."):W("Organic fluorine at or below 100 ppm","Confirm test results are on file."));
   items.push(st.green?P("Label distinguishes it from non-compostables","Green marking and the word “compostable.”"):F("Label doesn’t distinguish it from non-compostables","Add green, brown or beige marking with the word “compostable.”"));
   items.push(st.food?P("Associated with food or yard-waste recovery",""):F("Not associated with food or yard waste","Non-food formats such as apparel polybags and mailers can’t be labeled compostable in California."));
-  if(st.when==="before")items.push(P("Allowable organic input (extension to June 30, 2027)","Covered by CalRecycle’s extension for products containing synthetic substances."));
-  else if(st.gen==="all"&&st.nonsyn&&st.seaPlastic!=="yes")items.push(W("Allowable organic input after June 30, 2027","Arguable when every input is nonsynthetic under USDA rules; not confirmed by USDA or CalRecycle."));
-  else if(st.path==="survives")items.push(P("Allowable organic input after June 30, 2027","Assumes CalRecycle renews the extension, the legislature decouples, or USDA changes its rules."));
-  else items.push(F("Not an allowable organic input after June 30, 2027","Products containing synthetic substances can’t be labeled compostable once the extension lapses."));
+  if(st.when==="before")items.push(P("Allowable organic input (extension to June 30, 2028, as reported)","Covered by CalRecycle’s extension for products containing synthetic substances."));
+  else if(st.gen==="all"&&st.nonsyn&&st.seaPlastic!=="yes")items.push(W("Allowable organic input after June 30, 2028","Arguable when every input is nonsynthetic under USDA rules; not confirmed by USDA or CalRecycle."));
+  else if(st.path==="survives")items.push(P("Allowable organic input after June 30, 2028","Assumes CalRecycle renews the extension, the legislature decouples, or USDA changes its rules."));
+  else items.push(F("Not an allowable organic input after June 30, 2028","Products containing synthetic substances can’t be labeled compostable once the extension lapses."));
   const anyF=items.some(i=>i.s==="fail"),anyW=items.some(i=>i.s==="warn");
   const overall=anyF?"fail":anyW?"warn":"pass";
   return {items,overall};
@@ -1064,7 +1064,7 @@ function renderChart(){
 const SCN=[
   {n:"Current blend, plastic share charged",m:{gen:"blend",basis:"share",seaPlastic:"no",marked:true,cat:"auto",when:"before",path:"survives"}},
   {n:"Current blend, whole film charged",m:{gen:"blend",basis:"whole",seaPlastic:"no",marked:true,cat:"auto",when:"before",path:"survives"}},
-  {n:"After June 30, 2027, pathway lapses, sold unmarked",m:{gen:"blend",basis:"whole",seaPlastic:"no",marked:false,cat:"auto",when:"after",path:"dies"}},
+  {n:"After June 30, 2028, pathway lapses, sold unmarked",m:{gen:"blend",basis:"whole",seaPlastic:"no",marked:false,cat:"auto",when:"after",path:"dies"}},
   {n:"All-seaweed film, non-plastic",m:{gen:"all",seaPlastic:"no",cat:"auto",nonsyn:true}}
 ];
 function renderScenarios(){
@@ -1112,7 +1112,7 @@ function renderTalk(r){
   lines.push("Still open, and could change these numbers:");
   lines.push("• California rates are preliminary until CalRecycle approves CAA’s plan, expected around late December 2026.");
   lines.push("• CAA hasn’t said whether plastic surcharges apply to a blended film’s whole weight or only its plastic share.");
-  lines.push("• Compostable plastic film keeps its California status after June 30, 2027 only if CalRecycle renews the organic-input extension, the legislature changes the law, or USDA changes its rules.");
+  lines.push("• Compostable plastic film keeps its California status after June 30, 2028 only if CalRecycle renews the organic-input extension, the legislature changes the law, or USDA changes its rules.");
   lines.push("");
   lines.push("These are estimates for planning, not legal advice. Please confirm with your EPR advisor before relying on them.");
   $("#talkText").value=lines.join("\n");

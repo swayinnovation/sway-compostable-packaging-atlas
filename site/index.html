@@ -383,7 +383,7 @@ footer p{max-width:90ch}
 
   <div class="stats" aria-label="Key figures">
     <div class="card stat"><div class="top"><span class="n">5</span><span class="ic" data-i="map" aria-hidden="true"></span></div><div class="d">States with a compostable-labeling statute located: CA, WA, CO, MN and MD. Everywhere else the FTC Green Guides set the bar.</div><a class="more" href="#labeling">Compare the states</a></div>
-    <div class="card stat"><div class="top"><span class="n num" id="daysNop">232</span><span class="ic" data-i="calendar" aria-hidden="true"></span></div><div class="d" id="daysNopText">Days until California’s organic-input extension ends on June 30, 2027. After that, a compostable item with synthetic content can’t be labeled compostable there unless CalRecycle renews. CalRecycle has reportedly extended it to June 30, 2028 (Nov 23, 2026 letter, not yet verified); see Dates.</div><a class="more" href="#dates">See the signposts</a></div>
+    <div class="card stat"><div class="top"><span class="n num" id="daysNop">232</span><span class="ic" data-i="calendar" aria-hidden="true"></span></div><div class="d" id="daysNopText">Days until California’s organic-input extension ends on June 30, 2028 (extended from June 30, 2027 in CalRecycle’s Nov 23, 2026 letter, as reported). After that, a compostable item with synthetic content can’t be labeled compostable there unless CalRecycle renews again.</div><a class="more" href="#dates">See the signposts</a></div>
     <div class="card stat"><div class="top"><span class="n">2</span><span class="ic" data-i="coin" aria-hidden="true"></span></div><div class="d">EPR programs price compostable film below conventional film for 2027: Colorado ($0.27 against $0.62 per lb) and Washington’s early fees. California is at parity; Oregon charges 4.7× LDPE.</div><a class="more" href="#epr">See the rates</a></div>
     <div class="card stat"><div class="top"><span class="n">1</span><span class="ic" data-i="gavel" aria-hidden="true"></span></div><div class="d">Hearing, January 15, 2027, on pausing all of SB 54. It wouldn’t touch California’s labeling law.</div><a class="more" href="#litigation">What it changes</a></div>
   </div>
@@ -504,8 +504,8 @@ footer p{max-width:90ch}
       <fieldset>
         <legend><label for="fWhen">When it’s sold</label></legend>
         <select id="fWhen">
-          <option value="before">Through June 30, 2027</option>
-          <option value="after">From July 1, 2027</option>
+          <option value="before">Through June 30, 2028</option>
+          <option value="after">From July 1, 2028</option>
         </select>
       </fieldset>
     </form>
@@ -794,10 +794,10 @@ var SRC = {
 var LAB = [
   {code:"CA", name:"California", law:"AB 1201 (PRC 42355–42358.5); SB 1046 bags (PRC 42281.2); SB 54", agency:"CalRecycle; enforcement by AG and local prosecutors",
    std:"ASTM D6400 / D6868", cert:"Meets the standard; CAA reads it as third-party certified. No CalRecycle-approved certifier list yet.", mark:"Bags: PRC 42357.5 color and labeling standards", home:"Requires OK compost HOME by name, plus every “compostable” test", biod:"Barred on plastic products (PRC 42357(a)(1))",
-   extra:"USDA NOP allowable input (extended to June 30, 2027 for items with synthetics); TOF under 100 ppm; associated with food or yard-waste recovery", ev:"C",
+   extra:"USDA NOP allowable input (extended to June 30, 2028 for items with synthetics, as reported); TOF under 100 ppm; associated with food or yard-waste recovery", ev:"S",
    detail:[
      ["Four tests for “compostable”","Third-party certification to ASTM D6400 or D6868 (fiber-only items without plastic are exempt from certification); total organic fluorine under 100 ppm; designed for the recovery of food scraps or green waste collected for composting; and an allowable input under the USDA National Organic Program. CAA plan Table 1, p. 183. "+ev("C")],
-     ["Organic-input deadline","CalRecycle extended the NOP test to June 30, 2027 for products containing synthetic substances that otherwise qualify. It may renew while USDA regulations remain under consideration, but not past January 1, 2031. "+ev("C")],
+     ["Organic-input deadline","CalRecycle extended the NOP test to June 30, 2027 (June 2025 letter), then reportedly to June 30, 2028 (Nov 23, 2026 letter to BPI, quoted in trade press) for products containing synthetic substances that otherwise qualify. It may renew again if NOP accepts an NOSB recommendation or starts formal rulemaking, but not past January 1, 2031. "+ev("S")],
      ["What CalRecycle checks","For its annual list of covered material categories eligible to be labeled compostable, CalRecycle evaluates only NOP compliance; the other three tests are the producer’s to meet. 21 categories were eligible on the Dec 31, 2025 list. "+ev("C")],
      ["Non-food packaging","CAA’s plan says packaging for products that aren’t food or green waste (its example is cosmetics) doesn’t meet the food-waste test. How that applies to apparel polybags and mailers is under counsel review. "+ev("R")],
      ["Pre-checkout bags","Since Jan 1, 2025, stores may supply pre-checkout bags only if recycled paper or compostable: compliant with PRC 42357.5, eligible to be labeled compostable or home compostable, and at least 15 inches across the mouth. "+ev("C")],
@@ -890,10 +890,10 @@ function evalCA(f){
   if (f.claim === "homeonly") r.checks.push(K(null, "California’s text, as reviewed here, doesn’t bar “home compostable only,” but the FTC expects the claim to be qualified and substantiated, and Washington bars it. Avoid on national SKUs.", "16 CFR 260.7; RCW 70A.455.130(4)", "S"));
   r.checks.push(f.pfas ? K(true, "Total organic fluorine under 100 ppm.", "AB 1201; CAA plan Table 1") : K(false, "Total organic fluorine must be under 100 ppm.", "AB 1201; CAA plan Table 1"));
   r.checks.push(FOOD[f.format] ? K(true, "Associated with food scraps or yard waste collected for composting.", "AB 1201; CAA plan pp. 183–184") : K(false, "Packaging for products that aren’t food or green waste doesn’t meet this test in CAA’s reading (its example is cosmetics). Application to apparel and mailer formats is under counsel review.", "AB 1201; CAA plan pp. 183–184", "R"));
-  if (f.when === "before") r.checks.push(K(true, "Organic-input test: items with synthetic content remain eligible under CalRecycle’s extension through June 30, 2027.", "CalRecycle letter to BPI, June 11, 2025; PRC 42357(g)(1)(B)"));
-  else if (f.synth === "yes") r.checks.push(K(false, "From July 1, 2027 the item must be an allowed organic input under USDA NOP. Synthetic compostable polymers aren’t, and the NOSB declined to list them in January 2026. Only a CalRecycle renewal (no later than Jan 1, 2031) or a USDA rule change reopens this.", "PRC 42357(g)(1)(B); 7 CFR 205.203, 205.601(c)"));
+  if (f.when === "before") r.checks.push(K(true, "Organic-input test: items with synthetic content remain eligible under CalRecycle’s extension through June 30, 2028.", "CalRecycle letter to BPI, Nov 23, 2026, as reported by Packaging Dive; PRC 42357(g)(1)(B)", "S"));
+  else if (f.synth === "yes") r.checks.push(K(false, "From July 1, 2028 the item must be an allowed organic input under USDA NOP. Synthetic compostable polymers aren’t, and the NOSB declined to list them in January 2026. Only a CalRecycle renewal (no later than Jan 1, 2031) or a USDA rule change reopens this.", "PRC 42357(g)(1)(B); 7 CFR 205.203, 205.601(c)"));
   else if (f.synth === "no") r.checks.push(K(null, "Eligible only if every substance is non-synthetic under 7 CFR 205.2, which turns on processing: alkali or acid extraction can make a seaweed extract synthetic (the NOSB reclassified carrageenan on that basis in October 2026). Needs organic-regulatory counsel.", "7 CFR 205.2, 205.203", "R"));
-  else r.checks.push(K(null, "Composition unknown, so the organic-input test can’t be run for sales after June 30, 2027.", "PRC 42357(g)(1)(B)", "S"));
+  else r.checks.push(K(null, "Composition unknown, so the organic-input test can’t be run for sales after June 30, 2028.", "PRC 42357(g)(1)(B)", "S"));
   if (BAG[f.format]){
     var bagOk = (f.marks.color || f.marks.earth) && f.marks.word && f.marks.logo;
     r.checks.push(bagOk ? K(true, "Bag carries color and labeling cues; confirm they match PRC 42357.5 exactly.", "PRC 42357.5", "S") : K(false, "Compostable plastic bags must meet PRC 42357.5 color and labeling standards (color cue, the word and certification marking).", "PRC 42357.5; CalRecycle bag requirements"));
@@ -1078,7 +1078,7 @@ var EPR = [
   }).join("");
   document.getElementById("caMalusNote").innerHTML = '<strong>California inconsistency to raise.</strong> The plan lists the compostable-film and compostable-rigid categories as deemed compostable (Table 3, p. 185) but also includes them in the list of categories eligible for the 2027 non-recyclability and non-compostability malus (Table 5, pp. 358–359). Until CAA resolves it, assume compostable film may carry the 5% malus. '+ev("S");
   var STATUS = [
-    ["California","Deemed compostable on CalRecycle’s Dec 31, 2025 list; CAA plans a phase-in exemption for compostable plastics, and a phase-out if the organic-input extension lapses. About 10% of compostable plastic arriving at organics facilities is estimated to enter composting. For source reduction, only the plastic share’s weight counts, so a blend of plastic and nonplastic material counts for less than its full weight (14 CCR § 18980.1).","CalRecycle decision on CAA’s plan (≈ Dec 27, 2026); CMC list update (Dec 31, 2026); June 30, 2027 extension expiry. "+ev("S")],
+    ["California","Deemed compostable on CalRecycle’s Dec 31, 2025 list; CAA plans a phase-in exemption for compostable plastics, and a phase-out if the organic-input extension lapses. About 10% of compostable plastic arriving at organics facilities is estimated to enter composting. For source reduction, only the plastic share’s weight counts, so a blend of plastic and nonplastic material counts for less than its full weight (14 CCR § 18980.1).","CalRecycle decision on CAA’s plan (≈ Dec 27, 2026); CMC list update (Dec 31, 2026); June 30, 2028 extension expiry (as reported). "+ev("S")],
     ["Colorado","A distinct dues category for certified compostables, priced below conventional film, plus composter processing incentives.","CDPHE bonus benchmarks guidance; 2028 dues schedule (expected Oct 2027). "+ev("S")],
     ["Oregon","No compostable-specific treatment; compostable film sits in a high-fee category. DEQ’s compostability report may recommend changes.","DEQ legislative report (Dec 15, 2026); 2028–2032 plan cycle including eco-modulation. "+ev("C")],
     ["Washington","Early fees price compostables below flexible plastic; full program from 2030.","Program plan (Oct 1, 2028). "+ev("C")]
@@ -1157,7 +1157,7 @@ var DATES = [
   {d:"2027-03-15", w:"Federal", t:"USDA consultation on compost regulations expected to open (early 2027); USDA has reportedly indicated an advance notice of proposed rulemaking “early next year.”", k:"signpost", ev:"S", approx:true, it:"An open consultation is what CalRecycle needs to see to renew the extension (“regulations under consideration”)."},
   {d:"2027-04-30", w:"Federal", t:"NOSB spring meeting; a proposal on reclassifying alkali-extracted agar is expected.", k:"signpost", ev:"P", approx:true},
   {d:"2027-05-31", w:"All six CAA states", t:"CY2026 supply reports due to CAA.", k:"deadline", ev:"S"},
-  {d:"2027-06-30", w:"California", t:"Former end date of the AB 1201 organic-input extension; CalRecycle reportedly extended it to June 30, 2028 (see Nov 23, 2026).", k:"deadline", ev:"S", it:"Without a CalRecycle renewal, items with synthetic content can’t be labeled compostable or home compostable in California from July 1."},
+  {d:"2027-06-30", w:"California", t:"Former end date of the AB 1201 organic-input extension; CalRecycle reportedly extended it to June 30, 2028 (see Nov 23, 2026).", k:"deadline", ev:"S"},
   {d:"2026-11-23", w:"California", t:"CalRecycle reportedly grants a further one-year extension of AB 1201’s organic-input requirement, to June 30, 2028, in a letter to BPI; BPI had asked for 3.5 years (to the Jan 1, 2031 limit). Further extension possible if NOP accepts an NOSB recommendation or starts formal rulemaking by then. As reported by trade press; letter not read.", k:"deadline", ev:"S"},
   {d:"2028-06-30", w:"California", t:"AB 1201 organic-input extension expires, as reported (Nov 23, 2026 CalRecycle letter, not read).", k:"deadline", ev:"S", it:"Without a further renewal, items with synthetic content can’t be labeled compostable or home compostable in California from July 1, 2028."},
   {d:"2027-07-01", w:"Maryland", t:"Statewide list of covered materials recyclable or compostable through curbside programs due.", k:"deadline", ev:"C"},
@@ -1185,16 +1185,16 @@ function renderDates(){
   document.querySelector("#dLater tbody").innerHTML = later.map(function(x){ return row(x,true); }).join("");
   document.querySelector("#dPast tbody").innerHTML = past.reverse().map(function(x){ return row(x,false); }).join("");
   document.getElementById("d90label").textContent = "Counted from today; data as of " + UPDATED;
-  var n = daysTo("2027-06-30");
+  var n = daysTo("2028-06-30");
   var el = document.getElementById("daysNop");
   if (n > 0){ el.textContent = n; }
-  else { el.textContent = "0"; document.getElementById("daysNopText").textContent = "Days left: California’s organic-input extension was set to end June 30, 2027. Check whether CalRecycle renewed it."; }
+  else { el.textContent = "0"; document.getElementById("daysNopText").textContent = "Days left: California’s organic-input extension was set to end June 30, 2028. Check whether CalRecycle renewed it."; }
   document.getElementById("strips").innerHTML = up90.slice(0,2).map(function(x){ var d = daysTo(x.d); return '<div class="strip"><span class="ic" data-i="calendar" aria-hidden="true"></span><div><strong>'+(d===0?"Today":d===1?"Tomorrow":d+" days away")+'. '+fmtDate(x.d, x.approx)+', '+esc(x.w)+':</strong> '+esc(x.t)+(x.it?' <span class="ifthen">'+esc(x.it)+'</span>':'')+'</div></div>'; }).join("");
 }
 
 /* ---------- litigation ---------- */
 var LIT = [
-  {c:"Nebraska et al. and NAW v. Heller (17 states and NAW v. CalRecycle and CAA)", s:"California", w:"SB 54 itself: dormant Commerce Clause, First Amendment, due process, Import-Export Clause, private delegation. Seeks to enjoin the whole program.", x:"Nothing today. If granted, SB 54 fees, reporting and the 2032 recyclable-or-compostable mandate pause. AB 1201’s labeling rules and the June 30, 2027 date are a separate statute and unaffected.", st:"PI hearing Jan 15, 2027; no injunction", ev:"C"},
+  {c:"Nebraska et al. and NAW v. Heller (17 states and NAW v. CalRecycle and CAA)", s:"California", w:"SB 54 itself: dormant Commerce Clause, First Amendment, due process, Import-Export Clause, private delegation. Seeks to enjoin the whole program.", x:"Nothing today. If granted, SB 54 fees, reporting and the 2032 recyclable-or-compostable mandate pause. AB 1201’s labeling rules and the June 30, 2028 date are a separate statute and unaffected.", st:"PI hearing Jan 15, 2027; no injunction", ev:"C"},
   {c:"SB 343 labeling challenge (No. 3:26-cv-01675)", s:"California", w:"California’s recyclability-label law and the chasing-arrows restriction; a second amended complaint filed Nov 19, 2026 adds SB 54 claims and seeks to enjoin SB 54’s producer-funding obligations on the PRO.", x:"Indirect. Compostable items shouldn’t carry recyclability claims anyway. The vagueness and speech reasoning could be tested against other labeling laws.", st:"AG enforcement of SB 343 enjoined July 14, 2026; SB 54 claims added Nov 19, 2026 (reported); status conference Dec 15, 2026", ev:"S", spec:"Extension of its reasoning to AB 1201 is speculative."},
   {c:"Oceana, NRDC and Californians Against Waste v. CalRecycle", s:"California", w:"Whether SB 54 regulations are too weak, including exemptions and compliance pathways.", x:"Low. Doesn’t seek to stop the program; could tighten how categories qualify.", st:"Pending, S.F. Superior Court", ev:"C"},
   {c:"NAW v. Feldon", s:"Oregon", w:"Recycling Modernization Act, dormant Commerce Clause and due process.", x:"For producers outside NAW, Oregon’s compostable fee treatment and the 2027 schedule apply. NAW members’ fees are deferred only once a court-approved bond is posted.", st:"RMA upheld Aug 27, 2026; Ninth Circuit appeal No. 26-6404; Feb 2026 injunction reinstated pending appeal for NAW members Nov 16, 2026, effective on bond (none reported posted)", ev:"S"},
@@ -1218,7 +1218,7 @@ var POL = [
 
 /* ---------- overview: stages + faq ---------- */
 var STAGES = [
-  {k:"ca", l:"Labeling a SKU for California", s:["Run the screener with California and both sale windows. Anything with synthetic content passes through June 30, 2027 and fails after unless CalRecycle renews.","Check the food or yard-waste association. Non-food formats such as apparel polybags and mailers are the open question; don’t promise a California claim on them yet.","Set artwork timing now: print and converting lead times mean a claim-free California version may be needed by about March 2027 for stock that sells past June 30."]},
+  {k:"ca", l:"Labeling a SKU for California", s:["Run the screener with California and both sale windows. Anything with synthetic content passes through June 30, 2028 and fails after unless CalRecycle renews again.","Check the food or yard-waste association. Non-food formats such as apparel polybags and mailers are the open question; don’t promise a California claim on them yet.","Set artwork timing now: print and converting lead times mean a claim-free California version may be needed by about March 2028 for stock that sells past June 30, 2028."]},
   {k:"nat", l:"One label for every state", s:["Confirm the certificate lists ASTM D6400 / D6868, not just EN 13432. Washington film, Colorado, Minnesota and Maryland name ASTM.","Add BPI if the SKU sells in Minnesota, and print “for industrial or commercial composting facilities.”","Use a green, beige or brown cue, the certifier logo and the word “compostable”; drop chasing arrows; file Washington’s declaration before first sale."]},
   {k:"epr", l:"Pricing EPR for a brand", s:["Map the item to each state’s reporting category: California 25_P45P, Colorado’s certified-compostable categories, Oregon’s PLA/PHA/PHB line.","Price per unit, not per pound: a thicker or denser film can erase Colorado’s 0.44× advantage or worsen Oregon’s 4.7×.","Add California’s plastic add-ons ($0.29/lb plus $0.001 per component), which apply to compostable plastics too."]},
   {k:"cert", l:"Choosing a certification", s:["Start from the states the SKU sells in; the certification matrix shows which marks satisfy which text.","For a California home claim, hold OK compost HOME as well as industrial certification.","Book field testing (CMA) for formats you want composters to accept; it’s the evidence CAA and operators look for."]}
@@ -1227,7 +1227,7 @@ var FAQ = [
   ["Is there a federal rule for “compostable”?","No statute. The FTC Green Guides (16 CFR 260.7) explain how the FTC applies its deception authority: a compostable claim needs competent and reliable evidence and should be qualified where industrial facilities aren’t available to a substantial majority. They date from 2012, a revision is pending, and they don’t preempt state law."],
   ["Could a federal law override these state rules?","Possibly. The PACK Act (H.R. 6832), which passed House Energy and Commerce on September 16, 2026, would set federal requirements for compostable claims, require third-party certification, and preempt different state rules, including California’s AB 1201. It hasn’t had a floor vote. A rival bill, the Truth in Labeling Act, would leave state law in place. Until either passes, the state rules here govern."],
   ["Which states regulate the word itself?","California, Washington, Colorado, Minnesota and Maryland, as located for this edition. Oregon has no labeling statute but restricts what programs and composters may promote. Other states haven’t been fully checked."],
-  ["What happens in California on June 30, 2027?","CalRecycle’s extension of AB 1201’s organic-input test expires. From July 1, an item with synthetic content can be labeled compostable or home compostable only if it’s an allowed input under USDA organic rules, which synthetic compostable polymers aren’t. CalRecycle can renew, but not past January 1, 2031."],
+  ["What happens in California on June 30, 2028?","CalRecycle’s extension of AB 1201’s organic-input test expires (moved from June 30, 2027 by a Nov 23, 2026 letter, as reported). From July 1, 2028, an item with synthetic content can be labeled compostable or home compostable only if it’s an allowed input under USDA organic rules, which synthetic compostable polymers aren’t. CalRecycle can renew, but not past January 1, 2031."],
   ["Does a TÜV certificate work in the US?","For science, yes; for statutes, it depends on what the certificate lists. Washington film, Colorado, Minnesota and Maryland name ASTM D6400 / D6868, and Minnesota requires a nonprofit certifier. A TÜV certificate that also lists ASTM D6400 covers most of this; Minnesota still points to BPI."],
   ["Can a pack say “home compostable”?","California requires OK compost HOME plus every industrial test. Washington allows it only alongside industrial certification and bars “home compostable only.” Minnesota requires an industrial-facility statement. Elsewhere, substantiate it under the FTC Green Guides."],
   ["Can a pack say “biodegradable”?","Treat it as off-limits. California (plastic products), Washington, Minnesota and Maryland bar it; Colorado restricts it; the FTC treats unqualified claims on landfilled items as deceptive."],
@@ -1267,7 +1267,7 @@ var FAQ = [
     "The order granting leave to amend in the SB 343 challenge (reported Nov 6, 2026) and the second amended complaint (Nov 19), known only from counsel and trade-press summaries; check the docket (No. 3:26-cv-01675).",
     "Whether NAW has posted the bond that activates the Oregon injunction pending appeal, and its amount; check the District of Oregon docket (No. 3:25-cv-01334).",
     "The NOSB’s final Fall 2026 votes (agar-agar sunset and reclassification); AMS has not yet posted the voting record we could find.",
-    "The text of CalRecycle’s Nov 23, 2026 letter to BPI extending AB 1201’s organic-input date to June 30, 2028, known only from trade-press quotes; it isn’t on CalRecycle’s site and the DocumentCloud copy wouldn’t load. Until it’s read, the screener, countdown, FAQ, Stages and calculator still use June 30, 2027.",
+    "The text of CalRecycle’s Nov 23, 2026 letter to BPI extending AB 1201’s organic-input date to June 30, 2028, known only from trade-press quotes (Packaging Dive, Resource Recycling, Waste Dive); it isn’t on CalRecycle’s site. The Atlas and calculator use June 30, 2028, labeled Signaled until the letter is read.",
     "PFAS statute text for each state, and whether a seaweed-based film counts as “plant-based” or “plant fiber” under each definition."
   ];
   document.getElementById("reviewList").innerHTML = REVIEW.map(function(x){ return "<li>"+esc(x)+" "+ev("R")+"</li>"; }).join("");
@@ -1320,7 +1320,7 @@ function referenceText(){
 
 /* ---------- Ask the Atlas (sample capability) ---------- */
 (function(){
-  var CHIPS = ["Can a TÜV-certified produce bag say “compostable” in Minnesota?","What changes for a compostable liner in California after June 30, 2027?","Is compostable film cheaper than LDPE under Colorado EPR?","Which composters in California accept compostable packaging?"];
+  var CHIPS = ["Can a TÜV-certified produce bag say “compostable” in Minnesota?","What changes for a compostable liner in California after June 30, 2028?","Is compostable film cheaper than LDPE under Colorado EPR?","Which composters in California accept compostable packaging?"];
   var chipsEl = document.getElementById("askChips"), q = document.getElementById("askQ"), btn = document.getElementById("askBtn"), stop = document.getElementById("stopBtn"), status = document.getElementById("askStatus"), out = document.getElementById("askOut");
   CHIPS.forEach(function(c){ var b = document.createElement("button"); b.type="button"; b.textContent = c; b.addEventListener("click", function(){ q.value = c; q.focus(); }); chipsEl.appendChild(b); });
   var sampleFn = null, ctl = null;
@@ -1364,7 +1364,7 @@ function referenceText(){
       md.push("\n## Next 90 days");
       DATES.filter(function(x){ var n = daysTo(x.d); return n >= 0 && n <= 90; }).forEach(function(x){ md.push("- **" + fmtDate(x.d, x.approx) + "**, " + x.w + ": " + x.t); });
       md.push("\n## Key date");
-      md.push("- **June 30, 2027:** California’s AB 1201 organic-input extension expires; renewal possible up to Jan 1, 2031.");
+      md.push("- **June 30, 2028:** California’s AB 1201 organic-input extension expires (extended from June 30, 2027, as reported); renewal possible up to Jan 1, 2031.");
       md.push("\n_Verify anything consequential with the agency, certifier or counsel before acting._");
       st.textContent = "";
       dl.save({filename: "compostable-atlas-brief-" + UPDATED_ISO + ".md", data: md.join("\n")})
