@@ -875,7 +875,7 @@ function caLabel(st){
   items.push(st.d6400==="yes"?P("Organic fluorine at or below 100 ppm","Covered by certification testing; keep results in the 90-day documentation file."):W("Organic fluorine at or below 100 ppm","Confirm test results are on file."));
   items.push(st.green?P("Label distinguishes it from non-compostables","Green marking and the word “compostable.”"):F("Label doesn’t distinguish it from non-compostables","Add green, brown or beige marking with the word “compostable.”"));
   items.push(st.food?P("Associated with food or yard-waste recovery",""):F("Not associated with food or yard waste","Non-food formats such as apparel polybags and mailers can’t be labeled compostable in California."));
-  if(st.when==="before")items.push(P("Allowable organic input (extension to June 30, 2028, as reported)","Covered by CalRecycle’s extension for products containing synthetic substances."));
+  if(st.when==="before")items.push(P("Allowable organic input (CalRecycle extension to June 30, 2028)","Covered by CalRecycle’s extension for products containing synthetic substances."));
   else if(st.gen==="all"&&st.nonsyn&&st.seaPlastic!=="yes")items.push(W("Allowable organic input after June 30, 2028","Arguable when every input is nonsynthetic under USDA rules; not confirmed by USDA or CalRecycle."));
   else if(st.path==="survives")items.push(P("Allowable organic input after June 30, 2028","Assumes CalRecycle renews the extension, the legislature decouples, or USDA changes its rules."));
   else items.push(F("Not an allowable organic input after June 30, 2028","Products containing synthetic substances can’t be labeled compostable once the extension lapses."));
