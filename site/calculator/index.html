@@ -433,7 +433,7 @@ tr.sel td{background:var(--deep-tint)}
 </nav>
 
 <main class="wrap">
-  <div class="callout internal" style="margin:0 0 18px"><span class="ic" data-i="info" aria-hidden="true"></span><p><b>Internal tool.</b> It includes Sway formulation inputs, so share the customer summary, not the tool. Rates as of <strong data-updated>December 8, 2026</strong>; California rates are preliminary until CalRecycle approves CAA’s plan. Estimates only, not legal advice.</p></div>
+  <div class="callout internal" style="margin:0 0 18px"><span class="ic" data-i="info" aria-hidden="true"></span><p><b>Internal tool.</b> It includes Sway formulation inputs, so share the customer summary, not the tool. Rates as of <strong data-updated>December 8, 2026</strong>; California rates are CAA’s proposal: CalRecycle conditionally approved the plan on Dec 28, 2026 but told CAA to revise the fee schedule. Estimates only, not legal advice.</p></div>
   <div class="calcgrid">
   <aside class="form" aria-label="Inputs">
     <div class="savebar">
@@ -1110,7 +1110,7 @@ function renderTalk(r){
   lines.push("Labeling: whether the pack can say “compostable” depends on the state, certificate and marking. We’ll confirm that separately for each state you sell in.");
   lines.push("");
   lines.push("Still open, and could change these numbers:");
-  lines.push("• California rates are preliminary until CalRecycle approves CAA’s plan, expected around late December 2026.");
+  lines.push("• California rates are CAA’s proposal. CalRecycle conditionally approved CAA’s plan on December 28, 2026 and told CAA to revise its fee schedule, so base rates can still change. The plastic-pollution fund fee can be invoiced from January 1, 2027.");
   lines.push("• CAA hasn’t said whether plastic surcharges apply to a blended film’s whole weight or only its plastic share.");
   lines.push("• Compostable plastic film keeps its California status after June 30, 2028 only if CalRecycle renews the organic-input extension, the legislature changes the law, or USDA changes its rules.");
   lines.push("");
@@ -1120,7 +1120,7 @@ function renderTalk(r){
 function renderRates(){
   const row=(label,path,val,tag,src)=>'<tr><td>'+label+'</td><td class="n"><input type="number" step="0.001" data-r="'+path+'" value="'+(val==null?"":val)+'" placeholder="Not set" aria-label="'+label+'"></td><td>'+tag+'</td><td><span class="flag">'+src+'</span></td></tr>';
   const pre='<span class="ev S">Preliminary</span>',fin='<span class="ev C">Confirmed</span>',est='<span class="ev S">Plan estimate</span>',unv='<span class="ev G">Not verified</span>',sig='<span class="ev S">Signaled</span>';
-  const caSrc="CAA 2027 California fee schedule (Oct 1, 2026); CAA plan Table 5 (Oct 13, 2026). Preliminary until CalRecycle approves the plan. Includes the 2027 5% passive penalty where applicable.";
+  const caSrc="CAA 2027 California fee schedule (Oct 1, 2026); CAA plan Table 5 (Oct 13, 2026). Proposed: CalRecycle’s Dec 28, 2026 conditional approval requires CAA to revise the schedule (Condition 49). Includes the 2027 5% passive penalty where applicable.";
   let h='<thead><tr><th>Rate</th><th class="n">Value</th><th>Status</th><th>Source</th></tr></thead><tbody>';
   h+='<tr><th colspan="4">California, $/lb unless noted</th></tr>';
   Object.keys(R.ca.cats).forEach(c=>{h+=row(c+" "+CATN[c]+" base fee","ca.cats."+c,R.ca.cats[c],pre,caSrc);});
